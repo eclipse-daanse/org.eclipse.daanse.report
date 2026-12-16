@@ -17,6 +17,7 @@ import java.io.IOException;
 import java.nio.file.Path;
 import java.util.ServiceLoader;
 
+import org.assertj.core.util.CheckReturnValue;
 import org.eclipse.daanse.report.pdf.assertion.api.PDFAssertionService;
 import org.eclipse.daanse.report.pdf.assertion.api.model.PDFDocument;
 
@@ -31,24 +32,24 @@ public class Assertions {
         return SERVICELOADER.findFirst().orElseThrow(() -> RUNTIME_EXCEPTION);
     }
 
-    @org.assertj.core.util.CheckReturnValue
+    @CheckReturnValue
     public static PDFDocumentAssert assertThat(PDFDocument actual) {
         return new PDFDocumentAssert(actual);
     }
 
-    @org.assertj.core.util.CheckReturnValue
+    @CheckReturnValue
     public static PDFDocumentAssert assertThat(Path pdfFilePath) throws IOException {
         return assertThat(pdfFilePath.toFile());
     }
 
-    @org.assertj.core.util.CheckReturnValue
+    @CheckReturnValue
     public static PDFDocumentAssert assertThat(File pdfBytes) throws IOException {
 
         PDFDocument pdfDocument = pdfService().read(pdfBytes);
         return assertThat(pdfDocument);
     }
 
-    @org.assertj.core.util.CheckReturnValue
+    @CheckReturnValue
     public static PDFDocumentAssert assertThat(byte[] pdfBytes) throws IOException {
 
         PDFDocument pdfDocument = pdfService().read(pdfBytes);
